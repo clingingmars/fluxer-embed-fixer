@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/settings.json
+data/sites.json
+data/*.log
+*.log
+credentials.json
+*token*
+*.bak
+*.bak-*
+secrets/
+AGENTS.md
