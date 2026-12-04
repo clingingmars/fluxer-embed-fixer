@@ -20,7 +20,7 @@ test('instagram keeps img_index only', () => {
   assert.equal(f('https://instagram.com/explore/').length, 0);
 });
 
-test('tiktok, reddit, linkedin, twitch, spotify, facebook, tumblr, youtube', () => {
+test('tiktok, reddit, linkedin, twitch, spotify, facebook, tumblr', () => {
   assert.equal(one('https://www.tiktok.com/@a/video/123?lang=en').fixed, 'https://a.tnktok.com/@a/video/123');
   assert.equal(one('https://vm.tiktok.com/ZMabc123/').fixed, 'https://a.tnktok.com/ZMabc123/');
   assert.equal(one('https://www.reddit.com/r/x/comments/abc/title/?utm=1').fixed, 'https://vxreddit.com/r/x/comments/abc/title/');
@@ -33,9 +33,7 @@ test('tiktok, reddit, linkedin, twitch, spotify, facebook, tumblr, youtube', () 
   assert.equal(one('https://www.facebook.com/photo?fbid=1&set=x').fixed, 'https://facebed.seria.moe/photo?fbid=1');
   assert.equal(one('https://blog.tumblr.com/post/123/slug').fixed, 'https://blog.tpmblr.com/post/123/slug');
   assert.equal(one('https://www.tumblr.com/blog/123').fixed, 'https://tpmblr.com/blog/123');
-  assert.equal(one('https://www.youtube.com/watch?v=dQw4w9WgXcQ&feature=x').fixed, 'https://koutube.com/watch?v=dQw4w9WgXcQ');
-  assert.equal(one('https://youtu.be/dQw4w9WgXcQ?si=1').fixed, 'https://koutube.com/dQw4w9WgXcQ');
-  assert.equal(one('https://www.youtube.com/shorts/abc').fixed, 'https://koutube.com/shorts/abc');
+  assert.equal(f('https://youtu.be/dQw4w9WgXcQ').length, 0); // not rewritten: native embed
 });
 
 test('embedez-resolved sites return a query, not a fixed url', () => {

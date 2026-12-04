@@ -11,6 +11,9 @@ for 10 minutes (Twitter/X: BetterTwitFix, falling back to FxEmbed). You can also
 change any host in `data/sites.json`.
 Tracking query parameters are stripped from the links it posts.
 
+YouTube is intentionally excluded: Fluxer already embeds YouTube links natively
+(via `youtube-nocookie.com`), so rewriting them would only break the embed.
+
 ## Supported sites
 
 | Site | Fixer |
@@ -22,7 +25,6 @@ Tracking query parameters are stripped from the links it posts.
 | Facebook | facebed |
 | Tumblr | fxtumblr |
 | LinkedIn | embeds.now |
-| YouTube | Koutube |
 | Twitch (clips) | fxtwitch |
 | Spotify (tracks) | fxspotify |
 | Snapchat, Pinterest, iFunny, Imgur | [EmbedEZ](https://embedez.com) API |

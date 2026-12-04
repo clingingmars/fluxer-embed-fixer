@@ -107,13 +107,8 @@ export const DEFAULT_SITES = {
     paths: ['^/(video|picture|gif)/[^/]+'],
     keepParams: [],
   },
-  youtube: {
-    label: 'YouTube',
-    hosts: ['youtube.com', 'youtu.be'],
-    fixed: 'koutube.com',
-    paths: ['^/watch/?$', '^/playlist/?$', '^/shorts/[^/]+', '^/[A-Za-z0-9_-]{11}/?$'],
-    keepParams: ['v', 'list', 't'],
-  },
+  // YouTube is intentionally not listed: Fluxer already embeds YouTube links
+  // natively (via youtube-nocookie.com), so rewriting them only breaks the embed.
   twitch: {
     label: 'Twitch',
     hosts: ['twitch.tv'],
