@@ -79,6 +79,18 @@ Create `data/sites.json` to add, override or remove (`null`) sites:
 Other options: `keepParams` (query parameters to keep, all others are stripped), `keepSubdomain`,
 `fallback` (second fixer host used when the primary is down), `fixedByHost`, `skipSubdomains`, and `"resolver": "embedez"` (see `src/sites.js`).
 
+## Deploy
+
+Use Docker Compose on the host:
+
+```bash
+git pull
+docker compose up -d --build embed-fixer
+docker compose logs -f embed-fixer
+```
+
+The compose file falls back to `secrets/fluxer_bot_token` when `FLUXER_BOT_TOKEN` is empty. Rebuilds keep `data/sites.json`.
+
 ## License
 
 MIT
